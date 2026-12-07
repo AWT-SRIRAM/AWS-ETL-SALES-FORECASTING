@@ -1,0 +1,10 @@
+# Local mode (works today, no cloud accounts needed)
+pandas>=2.0
+numpy>=1.24
+scikit-learn>=1.3
+
+# Add these when you switch LOCAL_MODE = False in etl_pipeline.py
+# boto3>=1.34
+# sqlalchemy>=2.0
+# psycopg2-binary>=2.9
+# python-dotenv>=1.0

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Cloud Data Pipeline & Sales Forecast</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 24px;
+      background: #f5f7fb;
+      color: #1f2937;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; }
+    .subtitle { color: #6b7280; margin-bottom: 20px; font-size: 14px; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+    .kpi-label { font-size: 12px; color: #6b7280; text-transform: uppercase; }
+    .kpi-value { font-size: 22px; font-weight: 700; margin-top: 6px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    h2 { font-size: 16px; margin: 0 0 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #f9fafb; font-weight: 600; }
+    .error { color: #b91c1c; background: #fee2e2; padding: 12px; border-radius: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>E-Commerce Cloud Data Pipeline &amp; Sales Forecasting</h1>
+  <div class="subtitle">S3 → Python (Pandas) → SQLite/PostgreSQL → SQL Analytics &amp; Sales Forecast</div>
+  <div id="err" class="error"></div>
+
+  <div class="kpis">
+    <div class="card"><div class="kpi-label">Total Revenue</div><div id="kpi-rev" class="kpi-value">—</div></div>
+    <div class="card"><div class="kpi-label">Total Orders</div><div id="kpi-orders" class="kpi-value">—</div></div>
+    <div class="card"><div class="kpi-label">Active Customers</div><div id="kpi-cust" class="kpi-value">—</div></div>
+    <div class="card"><div class="kpi-label">Latest Monthly Churn</div><div id="kpi-churn" class="kpi-value">—</div></div>
+    <div class="card"><div class="kpi-label">Forecast Accuracy</div><div id="kpi-acc" class="kpi-value">—</div></div>
+    <div class="card"><div class="kpi-label">Next-Month Forecast</div><div id="kpi-next" class="kpi-value">—</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Monthly Revenue, 3M Rolling Avg &amp; Forecast</h2>
+      <canvas id="revChart"></canvas>
+    </div>
+    <div class="card">
+      <h2>Top Performing Segments (Category × Region)</h2>
+      <canvas id="segChart"></canvas>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>Monthly Customer Churn Rate (%)</h2>
+      <canvas id="churnChart"></canvas>
+    </div>
+    <div class="card">
+      <h2>Cohort Retention Sample (Latest Cohorts)</h2>
+      <table>
+        <thead>
+          <tr><th>Cohort Month</th><th>Months Since First</th><th>Active</th><th>Cohort Size</th><th>Retention %</th></tr>
+        </thead>
+        <tbody id="cohort-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const fmtUSD = (v) => v == null ? "—" : "$" + Number(v).toLocaleString(undefined, { maximumFractionDigits: 0 });
+
+    fetch("data/dashboard_data.json")
+      .then((r) => {
+        if (!r.ok) throw new Error("Run `python sql/run_queries.py` first to generate data/dashboard_data.json");
+        return r.json();
+      })
+      .then((data) => {
+        const k = data.kpis;
+        document.getElementById("kpi-rev").textContent = fmtUSD(k.total_revenue);
+        document.getElementById("kpi-orders").textContent = k.total_orders.toLocaleString();
+        document.getElementById("kpi-cust").textContent = k.total_customers.toLocaleString();
+        document.getElementById("kpi-churn").textContent = k.latest_churn_pct != null ? k.latest_churn_pct + "%" : "—";
+        document.getElementById("kpi-acc").textContent = k.forecast_accuracy_pct != null ? k.forecast_accuracy_pct + "%" : "—";
+        document.getElementById("kpi-next").textContent = k.next_month_forecast
+          ? `${fmtUSD(k.next_month_forecast.predicted_revenue)} (${k.next_month_forecast.month.slice(0, 7)})`
+          : "—";
+
+        // Revenue + Rolling Avg + Forecast chart
+        const fcMap = new Map(data.forecast.map((d) => [d.order_date, d.forecast_revenue]));
+        const rollMap = new Map(data.rolling_revenue.map((d) => [d.order_month, d]));
+        const allMonths = Array.from(new Set([...rollMap.keys(), ...fcMap.keys()])).sort();
+
+        new Chart(document.getElementById("revChart"), {
+          type: "line",
+          data: {
+            labels: allMonths.map((m) => m.slice(0, 7)),
+            datasets: [
+              {
+                label: "Actual Revenue",
+                data: allMonths.map((m) => rollMap.get(m)?.monthly_revenue ?? null),
+                borderColor: "#2563eb",
+                tension: 0.2,
+              },
+              {
+                label: "3M Rolling Avg",
+                data: allMonths.map((m) => rollMap.get(m)?.rolling_3mo_avg_revenue ?? null),
+                borderColor: "#10b981",
+                borderDash: [4, 4],
+                tension: 0.2,
+              },
+              {
+                label: "Forecast",
+                data: allMonths.map((m) => fcMap.get(m) ?? null),
+                borderColor: "#f59e0b",
+                tension: 0.2,
+              },
+            ],
+          },
+        });
+
+        // Top segments
+        const topSegs = data.top_segments.slice(0, 8);
+        new Chart(document.getElementById("segChart"), {
+          type: "bar",
+          data: {
+            labels: topSegs.map((s) => `${s.category} (${s.region})`),
+            datasets: [{
+              label: "Revenue ($)",
+              data: topSegs.map((s) => s.segment_revenue),
+              backgroundColor: "#6366f1",
+            }],
+          },
+          options: { indexAxis: "y" },
+        });
+
+        // Churn chart
+        new Chart(document.getElementById("churnChart"), {
+          type: "line",
+          data: {
+            labels: data.churn.map((c) => c.order_month.slice(0, 7)),
+            datasets: [{
+              label: "Churn Rate (%)",
+              data: data.churn.map((c) => c.churn_rate_pct),
+              borderColor: "#ef4444",
+              tension: 0.2,
+            }],
+          },
+        });
+
+        // Cohort table (latest 10 rows with cohort_index <= 3)
+        const rows = data.cohort_retention.filter((r) => r.cohort_index <= 3).slice(-12);
+        const tbody = document.getElementById("cohort-body");
+        rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td>${r.cohort_month.slice(0, 7)}</td><td>M+${r.cohort_index}</td><td>${r.active_customers}</td><td>${r.cohort_customers}</td><td>${r.retention_pct}%</td>`;
+          tbody.appendChild(tr);
+        });
+      })
+      .catch((err) => {
+        const box = document.getElementById("err");
+        box.style.display = "block";
+        box.textContent = err.message;
+      });
+  </script>
+</body>
+</html>
