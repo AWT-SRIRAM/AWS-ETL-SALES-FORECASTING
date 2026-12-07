@@ -16,6 +16,10 @@ FORECAST_PATH = "data/sales_forecast.csv"
 OUT_JSON = "data/dashboard_data.json"
 
 
+def df_to_records(df: pd.DataFrame) -> list[dict]:
+    return df.astype(object).where(pd.notnull(df), None).to_dict(orient="records")
+
+
 def split_sql_statements(sql_text: str) -> list[str]:
     statements = []
     current = []
@@ -73,7 +77,7 @@ def run_all() -> dict:
                 "month": future.iloc[0]["order_date"],
                 "predicted_revenue": round(float(future.iloc[0]["forecast_revenue"]), 2),
             }
-        forecast_records = fc.where(pd.notnull(fc), None).to_dict(orient="records")
+        forecast_records = df_to_records(fc)
 
     latest_churn_pct = float(churn_df["churn_rate_pct"].iloc[-1]) if not churn_df.empty else None
 
@@ -86,15 +90,15 @@ def run_all() -> dict:
             "forecast_accuracy_pct": forecast_accuracy_pct,
             "next_month_forecast": next_month_forecast,
         },
-        "rolling_revenue": rolling_df.where(pd.notnull(rolling_df), None).to_dict(orient="records"),
-        "cohort_retention": cohort_df.where(pd.notnull(cohort_df), None).to_dict(orient="records"),
-        "top_segments": segments_df.where(pd.notnull(segments_df), None).to_dict(orient="records"),
-        "churn": churn_df.where(pd.notnull(churn_df), None).to_dict(orient="records"),
+        "rolling_revenue": df_to_records(rolling_df),
+        "cohort_retention": df_to_records(cohort_df),
+        "top_segments": df_to_records(segments_df),
+        "churn": df_to_records(churn_df),
         "forecast": forecast_records,
     }
 
     with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+        json.dump(payload, f, indent=2, allow_nan=False)
 
     return payload
 

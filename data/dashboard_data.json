@@ -15,7 +15,7 @@
       "order_month": "2024-01-01",
       "monthly_revenue": 45620.16,
       "rolling_3mo_avg_revenue": 45620.16,
-      "mom_change": NaN
+      "mom_change": null
     },
     {
       "order_month": "2024-02-01",
@@ -4366,7 +4366,7 @@
     },
     {
       "order_date": "2026-09-01",
-      "revenue": NaN,
+      "revenue": null,
       "forecast_revenue": 4304759.1,
       "type": "forecast"
     }
