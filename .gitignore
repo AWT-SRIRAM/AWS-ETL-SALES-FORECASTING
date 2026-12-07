@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 .env
 data/warehouse.db
+node_modules/
+dist/
+

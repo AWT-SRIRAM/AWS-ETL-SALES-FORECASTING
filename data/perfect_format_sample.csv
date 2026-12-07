@@ -1,0 +1,101 @@
+order_id,customer_id,order_date,category,product,quantity,unit_price,region,channel
+ORD100001,CUST00028,2026-07-16,Electronics,Smartphone Case,3,1443.51,East,Marketplace
+ORD100002,CUST00033,2025-07-05,Electronics,Laptop Stand,5,1244.03,North,Mobile App
+ORD100003,CUST00020,2026-04-03,Sports,Water Bottle,5,785.10,North,Mobile App
+ORD100004,CUST00012,2025-06-03,Fashion,Backpack,3,1173.80,East,Mobile App
+ORD100005,CUST00013,2024-11-13,Electronics,Smartphone Case,5,3022.87,Central,Marketplace
+ORD100006,CUST00010,2024-12-08,Home & Kitchen,Coffee Maker,2,2487.44,Central,Marketplace
+ORD100007,CUST00026,2026-08-21,Beauty,Shampoo,3,629.31,Central,Mobile App
+ORD100008,CUST00015,2026-03-12,Sports,Water Bottle,2,728.38,North,Website
+ORD100009,CUST00027,2025-10-03,Home & Kitchen,Coffee Maker,1,1524.50,West,Mobile App
+ORD100010,CUST00022,2026-07-26,Sports,Resistance Bands,1,1237.38,Central,Marketplace
+ORD100011,CUST00037,2026-05-17,Electronics,Laptop Stand,4,1191.94,East,Website
+ORD100012,CUST00017,2026-05-26,Fashion,Denim Jacket,3,606.59,West,Marketplace
+ORD100013,CUST00026,2026-08-10,Electronics,Bluetooth Speaker,2,2225.27,North,Mobile App
+ORD100014,CUST00007,2025-11-19,Electronics,Smartphone Case,3,1807.56,North,Marketplace
+ORD100015,CUST00019,2025-12-04,Fashion,Backpack,3,1282.14,West,Marketplace
+ORD100016,CUST00032,2025-05-18,Fashion,Running Shoes,4,866.20,North,Website
+ORD100017,CUST00037,2026-01-19,Fashion,Backpack,2,1192.69,West,Website
+ORD100018,CUST00035,2026-04-18,Sports,Resistance Bands,4,703.26,East,Mobile App
+ORD100019,CUST00023,2026-05-05,Sports,Resistance Bands,5,1218.99,West,Marketplace
+ORD100020,CUST00033,2024-12-03,Fashion,Cotton T-Shirt,2,967.71,Central,Mobile App
+ORD100021,CUST00014,2025-05-16,Sports,Yoga Mat,4,870.09,East,Mobile App
+ORD100022,CUST00008,2025-04-03,Electronics,Laptop Stand,5,2246.64,North,Mobile App
+ORD100023,CUST00029,2025-01-10,Beauty,Shampoo,3,461.19,South,Website
+ORD100024,CUST00001,2024-04-20,Home & Kitchen,Blender,4,1124.98,East,Marketplace
+ORD100025,CUST00018,2025-05-21,Beauty,Shampoo,5,587.62,South,Website
+ORD100026,CUST00011,2025-12-18,Home & Kitchen,Blender,2,1457.76,South,Website
+ORD100027,CUST00033,2025-10-28,Sports,Water Bottle,2,484.00,South,Website
+ORD100028,CUST00036,2025-04-19,Home & Kitchen,Storage Containers,2,1723.54,South,Marketplace
+ORD100029,CUST00019,2026-04-01,Fashion,Sunglasses,1,917.86,South,Mobile App
+ORD100030,CUST00032,2026-06-21,Fashion,Backpack,4,962.54,South,Marketplace
+ORD100031,CUST00029,2025-04-14,Fashion,Cotton T-Shirt,1,1320.03,North,Website
+ORD100032,CUST00021,2025-11-23,Fashion,Running Shoes,1,1605.36,North,Mobile App
+ORD100033,CUST00010,2026-07-21,Electronics,Smartphone Case,5,1756.74,Central,Website
+ORD100034,CUST00026,2026-06-17,Beauty,Face Wash,1,552.34,Central,Mobile App
+ORD100035,CUST00013,2026-04-04,Home & Kitchen,Coffee Maker,3,2335.87,South,Mobile App
+ORD100036,CUST00034,2025-10-02,Electronics,Laptop Stand,1,1758.79,West,Website
+ORD100037,CUST00006,2025-08-21,Electronics,Bluetooth Speaker,4,2490.42,North,Website
+ORD100038,CUST00037,2026-02-08,Beauty,Face Wash,3,677.05,Central,Website
+ORD100039,CUST00013,2026-08-07,Electronics,Smartphone Case,1,1518.13,South,Website
+ORD100040,CUST00037,2026-04-02,Beauty,Sunscreen SPF50,5,421.34,North,Mobile App
+ORD100041,CUST00034,2024-10-16,Sports,Dumbbell Set,4,844.66,West,Mobile App
+ORD100042,CUST00025,2025-06-01,Home & Kitchen,Coffee Maker,1,1148.41,South,Mobile App
+ORD100043,CUST00035,2025-11-04,Electronics,Laptop Stand,1,2817.42,West,Website
+ORD100044,CUST00004,2026-07-12,Home & Kitchen,Coffee Maker,1,2281.19,North,Mobile App
+ORD100045,CUST00008,2025-06-19,Fashion,Cotton T-Shirt,5,1421.65,East,Mobile App
+ORD100046,CUST00001,2025-10-26,Home & Kitchen,Storage Containers,4,1390.40,Central,Marketplace
+ORD100047,CUST00021,2026-07-15,Home & Kitchen,Air Fryer,2,2121.61,South,Mobile App
+ORD100048,CUST00037,2026-07-20,Sports,Water Bottle,4,1059.72,West,Website
+ORD100049,CUST00015,2026-06-26,Fashion,Running Shoes,2,878.14,East,Marketplace
+ORD100050,CUST00001,2025-09-11,Beauty,Sunscreen SPF50,3,706.32,Central,Marketplace
+ORD100051,CUST00002,2025-11-07,Home & Kitchen,Non-stick Pan,2,1519.21,North,Marketplace
+ORD100052,CUST00011,2026-03-22,Home & Kitchen,Coffee Maker,2,1422.35,Central,Marketplace
+ORD100053,CUST00016,2026-06-22,Fashion,Denim Jacket,4,1146.21,East,Website
+ORD100054,CUST00039,2026-05-03,Beauty,Face Wash,3,665.21,Central,Mobile App
+ORD100055,CUST00020,2026-02-12,Electronics,Smartphone Case,3,1767.47,East,Mobile App
+ORD100056,CUST00038,2026-03-04,Home & Kitchen,Non-stick Pan,3,2438.65,West,Marketplace
+ORD100057,CUST00035,2025-12-02,Beauty,Shampoo,2,364.78,North,Marketplace
+ORD100058,CUST00017,2025-11-23,Fashion,Running Shoes,5,644.01,East,Website
+ORD100059,CUST00039,2026-03-06,Beauty,Lip Balm,2,474.74,Central,Website
+ORD100060,CUST00024,2026-05-28,Electronics,Laptop Stand,1,1356.64,East,Mobile App
+ORD100061,CUST00007,2026-02-03,Beauty,Shampoo,1,788.40,West,Marketplace
+ORD100062,CUST00031,2026-01-18,Electronics,Laptop Stand,4,3014.49,South,Mobile App
+ORD100063,CUST00039,2026-08-17,Electronics,Laptop Stand,4,3022.97,East,Mobile App
+ORD100064,CUST00023,2024-06-08,Beauty,Shampoo,3,321.40,Central,Mobile App
+ORD100065,CUST00037,2026-08-03,Sports,Yoga Mat,4,1065.71,West,Website
+ORD100066,CUST00027,2026-08-20,Home & Kitchen,Non-stick Pan,3,2457.95,West,Mobile App
+ORD100067,CUST00022,2026-07-12,Beauty,Face Serum,3,606.25,Central,Marketplace
+ORD100068,CUST00001,2025-02-27,Home & Kitchen,Coffee Maker,1,1299.54,Central,Marketplace
+ORD100069,CUST00020,2026-02-15,Sports,Yoga Mat,3,1084.22,West,Mobile App
+ORD100070,CUST00037,2026-02-07,Electronics,Laptop Stand,5,2169.22,North,Mobile App
+ORD100071,CUST00035,2025-11-22,Beauty,Face Serum,5,610.67,Central,Marketplace
+ORD100072,CUST00026,2026-06-06,Beauty,Shampoo,5,671.85,South,Mobile App
+ORD100073,CUST00008,2026-08-17,Electronics,Smartphone Case,2,1881.65,South,Mobile App
+ORD100074,CUST00035,2026-01-14,Home & Kitchen,Coffee Maker,3,1253.54,Central,Website
+ORD100075,CUST00016,2025-12-24,Sports,Football,4,1111.69,South,Mobile App
+ORD100076,CUST00034,2025-12-03,Sports,Football,5,755.48,Central,Website
+ORD100077,CUST00030,2025-12-06,Fashion,Running Shoes,3,932.58,South,Website
+ORD100078,CUST00040,2025-11-07,Electronics,Smartphone Case,3,1820.87,East,Marketplace
+ORD100079,CUST00038,2026-05-03,Sports,Water Bottle,3,573.09,South,Mobile App
+ORD100080,CUST00013,2024-02-16,Beauty,Face Serum,4,470.70,East,Mobile App
+ORD100081,CUST00002,2025-05-17,Sports,Dumbbell Set,1,557.08,North,Mobile App
+ORD100082,CUST00021,2026-08-03,Beauty,Face Wash,1,442.76,East,Mobile App
+ORD100083,CUST00039,2026-03-12,Electronics,Bluetooth Speaker,5,1197.60,Central,Mobile App
+ORD100084,CUST00003,2026-01-21,Beauty,Shampoo,4,483.41,West,Website
+ORD100085,CUST00028,2026-07-28,Beauty,Face Serum,3,584.84,West,Website
+ORD100086,CUST00019,2025-06-18,Beauty,Lip Balm,5,808.09,Central,Website
+ORD100087,CUST00013,2024-02-16,Fashion,Backpack,4,938.96,Central,Marketplace
+ORD100088,CUST00009,2025-09-22,Sports,Water Bottle,3,1043.05,South,Mobile App
+ORD100089,CUST00022,2026-07-26,Sports,Resistance Bands,5,1166.09,West,Mobile App
+ORD100090,CUST00029,2026-04-12,Sports,Resistance Bands,4,1180.10,North,Website
+ORD100091,CUST00004,2025-11-19,Electronics,Bluetooth Speaker,4,1837.94,South,Mobile App
+ORD100092,CUST00002,2026-07-18,Home & Kitchen,Non-stick Pan,4,855.75,Central,Website
+ORD100093,CUST00026,2026-07-06,Sports,Resistance Bands,1,701.77,North,Website
+ORD100094,CUST00004,2025-07-24,Beauty,Lip Balm,5,339.32,North,Mobile App
+ORD100095,CUST00017,2026-05-08,Sports,Football,3,829.25,West,Marketplace
+ORD100096,CUST00003,2025-01-04,Sports,Yoga Mat,1,955.72,Central,Mobile App
+ORD100097,CUST00006,2025-03-04,Beauty,Face Serum,5,585.11,West,Marketplace
+ORD100098,CUST00007,2025-10-13,Home & Kitchen,Blender,4,1750.18,Central,Mobile App
+ORD100099,CUST00016,2025-12-24,Sports,Dumbbell Set,2,766.24,South,Marketplace
+ORD100100,CUST00025,2026-04-01,Fashion,Sunglasses,1,1046.36,South,Marketplace

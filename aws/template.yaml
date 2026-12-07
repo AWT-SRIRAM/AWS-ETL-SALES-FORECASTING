@@ -1,0 +1,107 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Permanent Zero-Cost Serverless E-Commerce ETL, SQL Analytics & Sales Forecast Pipeline
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: ecom-pipeline-zero-cost-demo
+  LambdaMemoryMb:
+    Type: Number
+    Default: 512
+    Description: Use 512 for 11K-12K rows (~1 MB); bump to 2048-3008 for 100-500 MB CSV/Excel
+
+Resources:
+  PipelineBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - Id: ExpireRawUploadsAfter7Days
+            Status: Enabled
+            Prefix: raw/
+            ExpirationInDays: 7
+            AbortIncompleteMultipartUpload:
+              DaysAfterInitiation: 1
+
+  EtlForecastFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: ecom-etl-forecast-pipeline
+      Runtime: python3.12
+      Architectures:
+        - arm64
+      Handler: lambda_handler.handler
+      CodeUri: ./
+      MemorySize: !Ref LambdaMemoryMb
+      Timeout: 300
+      EphemeralStorage:
+        Size: 2048
+      EventInvokeConfig:
+        MaximumRetryAttempts: 0
+      Layers:
+        - arn:aws:lambda:ap-south-1:336392948345:layer:AWSSDKPandas-Python312-Arm64:14
+      Policies:
+        - S3CrudPolicy:
+            BucketName: !Ref BucketName
+      Events:
+        RawCsvUpload:
+          Type: S3
+          Properties:
+            Bucket: !Ref PipelineBucket
+            Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: prefix
+                    Value: raw/
+                  - Name: suffix
+                    Value: .csv
+
+  FunctionLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${EtlForecastFunction}
+      RetentionInDays: 7
+
+  CloudFrontOAC:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub "${BucketName}-oac"
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  DashboardDistribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        DefaultRootObject: index.html
+        PriceClass: PriceClass_100
+        Origins:
+          - Id: S3SiteOrigin
+            DomainName: !GetAtt PipelineBucket.RegionalDomainName
+            OriginPath: /site
+            OriginAccessControlId: !GetAtt CloudFrontOAC.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ""
+        DefaultCacheBehavior:
+          TargetOriginId: S3SiteOrigin
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 658327ea-f89d-4fab-a63d-7e88639e58f6
+
+Outputs:
+  DashboardHttpsUrl:
+    Description: Permanently free CloudFront HTTPS URL
+    Value: !Sub "https://${DashboardDistribution.DomainName}"

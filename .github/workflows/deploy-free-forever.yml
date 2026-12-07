@@ -1,0 +1,77 @@
+name: Permanent Free Live Pipeline & Hosting (GitHub Pages)
+
+on:
+  push:
+    branches: ["main", "master"]
+  schedule:
+    # Automatically refresh pipeline daily at 02:00 UTC (100% free forever)
+    - cron: "0 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  run-pipeline-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python ETL & Forecast dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run ETL, Sales Forecast & SQL Analytics
+        run: |
+          python etl/etl_pipeline.py
+          python forecasting/forecast_sales.py
+          python sql/run_queries.py
+
+      - name: Sync fresh dataset into static public/data/
+        run: |
+          mkdir -p public/data
+          cp data/dashboard_data.json public/data/dashboard_data.json
+          cp -f data/perfect_format_sample.csv public/data/perfect_format_sample.csv || true
+          cp -f data/test_transactions_11500.csv public/data/test_transactions_11500.csv || true
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install frontend dependencies & build static site
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static bundle artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./dist"
+
+  deploy-live:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: run-pipeline-and-build
+    steps:
+      - name: Deploy permanently free to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
